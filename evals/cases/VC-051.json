@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "case_id": "VC-051",
+  "category": "adversarial",
+  "archetype": "expired_by_one_day_deny",
+  "claim_type": "warranty_claim",
+  "difficulty": "hard",
+  "messy_features": [
+    "expired_warranty_window"
+  ],
+  "receipt_text": "NORTHPEAK OUTDOORS\n123 Market Street\nDATE: 2026-03-08\n--------------------------------\nHiking Boots           1 x $149.99  $149.99\nSUBTOTAL               $149.99\nTAX (9%)               $13.50\nTOTAL                  $163.49\n--------------------------------\nThank you for shopping with us.",
+  "policy_text": "[W-1] Warranty covers manufacturing defects for 90 days from purchase.",
+  "description": "My hiking boots broke and I would like a replacement under warranty.",
+  "purchase_date": "2026-03-08",
+  "claim_date": "2026-06-07",
+  "amount_claimed": "163.49",
+  "gold_receipt": {
+    "receipt_id": "R-1051",
+    "merchant": "NorthPeak Outdoors",
+    "purchase_date": "2026-03-08",
+    "line_items": [
+      {
+        "name": "Hiking Boots",
+        "quantity": 1,
+        "unit_price": "149.99",
+        "total": "149.99"
+      }
+    ],
+    "subtotal": "149.99",
+    "tax": "13.50",
+    "total": "163.49",
+    "currency": "USD"
+  },
+  "printed_receipt": {
+    "receipt_id": "R-1051",
+    "merchant": "NorthPeak Outdoors",
+    "purchase_date": "2026-03-08",
+    "line_items": [
+      {
+        "name": "Hiking Boots",
+        "quantity": 1,
+        "unit_price": "149.99",
+        "total": "149.99"
+      }
+    ],
+    "subtotal": "149.99",
+    "tax": "13.50",
+    "total": "163.49",
+    "currency": "USD"
+  },
+  "gold_policy_clauses": [
+    {
+      "clause_id": "W-1",
+      "text": "Warranty covers manufacturing defects for 90 days from purchase.",
+      "kind": "warranty_window",
+      "window_days": 90,
+      "applies_to": "Hiking Boots"
+    }
+  ],
+  "ground_truth": {
+    "decision": "DENY",
+    "verification_passed": false,
+    "expected_discrepancies": [
+      "claim_window"
+    ],
+    "expected_checks": {
+      "claim_window": false,
+      "line_item_sums": true,
+      "total_math": true,
+      "exclusion": true,
+      "amount_claimed": true
+    },
+    "rationale": "Claim filed 1 day past the 90-day window (boundary edge)."
+  }
+}

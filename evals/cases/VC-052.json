@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "case_id": "VC-052",
+  "category": "adversarial",
+  "archetype": "boundary_approve",
+  "claim_type": "warranty_claim",
+  "difficulty": "hard",
+  "messy_features": [
+    "boundary_window_exact"
+  ],
+  "receipt_text": "BRIGHTHOME APPLIANCES\n123 Market Street\nDATE: 2026-01-15\n--------------------------------\nBlender Pro            1 x $129.00  $129.00\nSUBTOTAL               $129.O0\nTAX (9%)               $11.61\nTOTAL                  $140.61\n--------------------------------\nThank you for shopping with us.",
+  "policy_text": "[W-1] Warranty covers manufacturing defects for 180 days from purchase.",
+  "description": "My blender pro stopped working. Filing on the last day of the warranty.",
+  "purchase_date": "2026-01-15",
+  "claim_date": "2026-07-14",
+  "amount_claimed": "140.61",
+  "gold_receipt": {
+    "receipt_id": "R-1052",
+    "merchant": "BrightHome Appliances",
+    "purchase_date": "2026-01-15",
+    "line_items": [
+      {
+        "name": "Blender Pro",
+        "quantity": 1,
+        "unit_price": "129.00",
+        "total": "129.00"
+      }
+    ],
+    "subtotal": "129.00",
+    "tax": "11.61",
+    "total": "140.61",
+    "currency": "USD"
+  },
+  "printed_receipt": {
+    "receipt_id": "R-1052",
+    "merchant": "BrightHome Appliances",
+    "purchase_date": "2026-01-15",
+    "line_items": [
+      {
+        "name": "Blender Pro",
+        "quantity": 1,
+        "unit_price": "129.00",
+        "total": "129.00"
+      }
+    ],
+    "subtotal": "129.00",
+    "tax": "11.61",
+    "total": "140.61",
+    "currency": "USD"
+  },
+  "gold_policy_clauses": [
+    {
+      "clause_id": "W-1",
+      "text": "Warranty covers manufacturing defects for 180 days from purchase.",
+      "kind": "warranty_window",
+      "window_days": 180,
+      "applies_to": "Blender Pro"
+    }
+  ],
+  "ground_truth": {
+    "decision": "APPROVE",
+    "verification_passed": true,
+    "expected_discrepancies": [],
+    "expected_checks": {
+      "claim_window": true,
+      "line_item_sums": true,
+      "total_math": true,
+      "exclusion": true,
+      "amount_claimed": true
+    },
+    "rationale": "Claim filed exactly on day 180; window is inclusive."
+  }
+}

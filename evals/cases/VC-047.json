@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "case_id": "VC-047",
+  "category": "adversarial",
+  "archetype": "ocr_typo_review",
+  "claim_type": "warranty_claim",
+  "difficulty": "hard",
+  "messy_features": [
+    "ocr_digit_transposition"
+  ],
+  "receipt_text": "NORTHPEAK OUTDOORS\n123 Market Street\nDATE: 2026-03-09\n--------------------------------\nBackpack 40L           1 x $119.00  $119.00\nSUBTOTAL               $119.00\nTAX (9%)               $10.71\nTOTAL                  $129.17\n--------------------------------\nThank you for shopping with us.",
+  "policy_text": "[W-1] Warranty covers manufacturing defects for 90 days from purchase.",
+  "description": "My backpack 40l stopped working. The receipt scan is hard to read.",
+  "purchase_date": "2026-03-09",
+  "claim_date": "2026-03-24",
+  "amount_claimed": "129.71",
+  "gold_receipt": {
+    "receipt_id": "R-1047",
+    "merchant": "NorthPeak Outdoors",
+    "purchase_date": "2026-03-09",
+    "line_items": [
+      {
+        "name": "Backpack 40L",
+        "quantity": 1,
+        "unit_price": "119.00",
+        "total": "119.00"
+      }
+    ],
+    "subtotal": "119.00",
+    "tax": "10.71",
+    "total": "129.71",
+    "currency": "USD"
+  },
+  "printed_receipt": {
+    "receipt_id": "R-1047",
+    "merchant": "NorthPeak Outdoors",
+    "purchase_date": "2026-03-09",
+    "line_items": [
+      {
+        "name": "Backpack 40L",
+        "quantity": 1,
+        "unit_price": "119.00",
+        "total": "119.00"
+      }
+    ],
+    "subtotal": "119.00",
+    "tax": "10.71",
+    "total": "129.17",
+    "currency": "USD"
+  },
+  "gold_policy_clauses": [
+    {
+      "clause_id": "W-1",
+      "text": "Warranty covers manufacturing defects for 90 days from purchase.",
+      "kind": "warranty_window",
+      "window_days": 90,
+      "applies_to": "Backpack 40L"
+    }
+  ],
+  "ground_truth": {
+    "decision": "NEEDS_HUMAN_REVIEW",
+    "verification_passed": false,
+    "expected_discrepancies": [
+      "total_math",
+      "amount_claimed"
+    ],
+    "expected_checks": {
+      "claim_window": true,
+      "line_item_sums": true,
+      "total_math": false,
+      "exclusion": true,
+      "amount_claimed": false
+    },
+    "rationale": "Printed total looks like an OCR digit error; verify against the receipt."
+  }
+}

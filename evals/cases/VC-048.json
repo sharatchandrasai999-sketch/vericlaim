@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "case_id": "VC-048",
+  "category": "adversarial",
+  "archetype": "ocr_typo_review",
+  "claim_type": "warranty_claim",
+  "difficulty": "hard",
+  "messy_features": [
+    "ocr_digit_transposition"
+  ],
+  "receipt_text": "BRIGHTHOME APPLIANCES\n123 Market Street\nDATE: 2O26-05-02\n--------------------------------\nAir Fryer              1 x $89.50  $89.50\nSUBTOTAL               S89.50\nTAX (9%)               $8.06\nTOTAL                  $97.65\n--------------------------------\nThank you for shopping with us.",
+  "policy_text": "[W-1] Warranty covers manufacturing defects for 180 days from purchase.",
+  "description": "My air fryer stopped working. The receipt scan is hard to read.",
+  "purchase_date": "2026-05-02",
+  "claim_date": "2026-09-13",
+  "amount_claimed": "97.56",
+  "gold_receipt": {
+    "receipt_id": "R-1048",
+    "merchant": "BrightHome Appliances",
+    "purchase_date": "2026-05-02",
+    "line_items": [
+      {
+        "name": "Air Fryer",
+        "quantity": 1,
+        "unit_price": "89.50",
+        "total": "89.50"
+      }
+    ],
+    "subtotal": "89.50",
+    "tax": "8.06",
+    "total": "97.56",
+    "currency": "USD"
+  },
+  "printed_receipt": {
+    "receipt_id": "R-1048",
+    "merchant": "BrightHome Appliances",
+    "purchase_date": "2026-05-02",
+    "line_items": [
+      {
+        "name": "Air Fryer",
+        "quantity": 1,
+        "unit_price": "89.50",
+        "total": "89.50"
+      }
+    ],
+    "subtotal": "89.50",
+    "tax": "8.06",
+    "total": "97.65",
+    "currency": "USD"
+  },
+  "gold_policy_clauses": [
+    {
+      "clause_id": "W-1",
+      "text": "Warranty covers manufacturing defects for 180 days from purchase.",
+      "kind": "warranty_window",
+      "window_days": 180,
+      "applies_to": "Air Fryer"
+    }
+  ],
+  "ground_truth": {
+    "decision": "NEEDS_HUMAN_REVIEW",
+    "verification_passed": false,
+    "expected_discrepancies": [
+      "total_math"
+    ],
+    "expected_checks": {
+      "claim_window": true,
+      "line_item_sums": true,
+      "total_math": false,
+      "exclusion": true,
+      "amount_claimed": true
+    },
+    "rationale": "Printed total looks like an OCR digit error; verify against the receipt."
+  }
+}

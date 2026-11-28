@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "case_id": "VC-049",
+  "category": "adversarial",
+  "archetype": "ocr_typo_review",
+  "claim_type": "warranty_claim",
+  "difficulty": "hard",
+  "messy_features": [
+    "ocr_digit_transposition"
+  ],
+  "receipt_text": "ACME ELECTRONICS\n123 Market Street\nDATE: 2026-05-09\n--------------------------------\nWireless Mouse         1 x $29.99  $29.99\nSUBTOTAL               $29.99\nTAX (9%)               $2.70\nTOTAL                  $32.96\n--------------------------------\nThank you for shopping with us.",
+  "policy_text": "[W-1] Warranty covers manufacturing defects for 180 days from purchase.",
+  "description": "My wireless mouse stopped working. The receipt scan is hard to read.",
+  "purchase_date": "2026-05-09",
+  "claim_date": "2026-08-01",
+  "amount_claimed": "32.69",
+  "gold_receipt": {
+    "receipt_id": "R-1049",
+    "merchant": "Acme Electronics",
+    "purchase_date": "2026-05-09",
+    "line_items": [
+      {
+        "name": "Wireless Mouse",
+        "quantity": 1,
+        "unit_price": "29.99",
+        "total": "29.99"
+      }
+    ],
+    "subtotal": "29.99",
+    "tax": "2.70",
+    "total": "32.69",
+    "currency": "USD"
+  },
+  "printed_receipt": {
+    "receipt_id": "R-1049",
+    "merchant": "Acme Electronics",
+    "purchase_date": "2026-05-09",
+    "line_items": [
+      {
+        "name": "Wireless Mouse",
+        "quantity": 1,
+        "unit_price": "29.99",
+        "total": "29.99"
+      }
+    ],
+    "subtotal": "29.99",
+    "tax": "2.70",
+    "total": "32.96",
+    "currency": "USD"
+  },
+  "gold_policy_clauses": [
+    {
+      "clause_id": "W-1",
+      "text": "Warranty covers manufacturing defects for 180 days from purchase.",
+      "kind": "warranty_window",
+      "window_days": 180,
+      "applies_to": "Wireless Mouse"
+    }
+  ],
+  "ground_truth": {
+    "decision": "NEEDS_HUMAN_REVIEW",
+    "verification_passed": false,
+    "expected_discrepancies": [
+      "total_math"
+    ],
+    "expected_checks": {
+      "claim_window": true,
+      "line_item_sums": true,
+      "total_math": false,
+      "exclusion": true,
+      "amount_claimed": true
+    },
+    "rationale": "Printed total looks like an OCR digit error; verify against the receipt."
+  }
+}
