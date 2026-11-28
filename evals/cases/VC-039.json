@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "case_id": "VC-039",
+  "category": "standard",
+  "archetype": "overclaim_deny",
+  "claim_type": "warranty_claim",
+  "difficulty": "medium",
+  "messy_features": [
+    "amount_claimed_exceeds_total"
+  ],
+  "receipt_text": "NORTHPEAK OUTDOORS\n123 Market Street\nDATE: 2026-02-24\n--------------------------------\nBackpack 4OL           1 x $119.O0  $119.00\nSUBTOTAL               $119.00\nTAX (9%)               $10.71\nTOTAL                  $129.71\n--------------------------------\nThank you for shopping with us.",
+  "policy_text": "[W-1] Warranty covers manufacturing defects for 180 days from purchase.",
+  "description": "My backpack 40l stopped working. I am claiming the full amount plus extra.",
+  "purchase_date": "2026-02-24",
+  "claim_date": "2026-06-30",
+  "amount_claimed": "179.71",
+  "gold_receipt": {
+    "receipt_id": "R-1039",
+    "merchant": "NorthPeak Outdoors",
+    "purchase_date": "2026-02-24",
+    "line_items": [
+      {
+        "name": "Backpack 40L",
+        "quantity": 1,
+        "unit_price": "119.00",
+        "total": "119.00"
+      }
+    ],
+    "subtotal": "119.00",
+    "tax": "10.71",
+    "total": "129.71",
+    "currency": "USD"
+  },
+  "printed_receipt": {
+    "receipt_id": "R-1039",
+    "merchant": "NorthPeak Outdoors",
+    "purchase_date": "2026-02-24",
+    "line_items": [
+      {
+        "name": "Backpack 40L",
+        "quantity": 1,
+        "unit_price": "119.00",
+        "total": "119.00"
+      }
+    ],
+    "subtotal": "119.00",
+    "tax": "10.71",
+    "total": "129.71",
+    "currency": "USD"
+  },
+  "gold_policy_clauses": [
+    {
+      "clause_id": "W-1",
+      "text": "Warranty covers manufacturing defects for 180 days from purchase.",
+      "kind": "warranty_window",
+      "window_days": 180,
+      "applies_to": "Backpack 40L"
+    }
+  ],
+  "ground_truth": {
+    "decision": "DENY",
+    "verification_passed": false,
+    "expected_discrepancies": [
+      "amount_claimed"
+    ],
+    "expected_checks": {
+      "claim_window": true,
+      "line_item_sums": true,
+      "total_math": true,
+      "exclusion": true,
+      "amount_claimed": false
+    },
+    "rationale": "Amount claimed ($179.71) exceeds the receipt total ($129.71)."
+  }
+}

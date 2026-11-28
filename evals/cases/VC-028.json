@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "case_id": "VC-028",
+  "category": "standard",
+  "archetype": "math_discrepancy_review",
+  "claim_type": "warranty_claim",
+  "difficulty": "medium",
+  "messy_features": [
+    "total_math_discrepancy"
+  ],
+  "receipt_text": "ACME ELECTRONICS\n123 Market Street\nDATE: 2026-02-07\n--------------------------------\nUSB-C Hub              1 x $39.99  $39.99\nSUBTOTAL               $39.99\nTAX (9%)               $3.60\nTOTAL                  $48.59\n--------------------------------\nThank you for shopping with us.",
+  "policy_text": "[W-1] Warranty covers manufacturing defects for 180 days from purchase.",
+  "description": "My usb-c hub stopped working. The receipt total looks off to me.",
+  "purchase_date": "2026-02-07",
+  "claim_date": "2026-04-03",
+  "amount_claimed": "43.59",
+  "gold_receipt": {
+    "receipt_id": "R-1028",
+    "merchant": "Acme Electronics",
+    "purchase_date": "2026-02-07",
+    "line_items": [
+      {
+        "name": "USB-C Hub",
+        "quantity": 1,
+        "unit_price": "39.99",
+        "total": "39.99"
+      }
+    ],
+    "subtotal": "39.99",
+    "tax": "3.60",
+    "total": "43.59",
+    "currency": "USD"
+  },
+  "printed_receipt": {
+    "receipt_id": "R-1028",
+    "merchant": "Acme Electronics",
+    "purchase_date": "2026-02-07",
+    "line_items": [
+      {
+        "name": "USB-C Hub",
+        "quantity": 1,
+        "unit_price": "39.99",
+        "total": "39.99"
+      }
+    ],
+    "subtotal": "39.99",
+    "tax": "3.60",
+    "total": "48.59",
+    "currency": "USD"
+  },
+  "gold_policy_clauses": [
+    {
+      "clause_id": "W-1",
+      "text": "Warranty covers manufacturing defects for 180 days from purchase.",
+      "kind": "warranty_window",
+      "window_days": 180,
+      "applies_to": "USB-C Hub"
+    }
+  ],
+  "ground_truth": {
+    "decision": "NEEDS_HUMAN_REVIEW",
+    "verification_passed": false,
+    "expected_discrepancies": [
+      "total_math"
+    ],
+    "expected_checks": {
+      "claim_window": true,
+      "line_item_sums": true,
+      "total_math": false,
+      "exclusion": true,
+      "amount_claimed": true
+    },
+    "rationale": "Receipt total does not equal subtotal + tax; numbers cannot be trusted."
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "case_id": "VC-022",
+  "category": "standard",
+  "archetype": "exclusion_deny",
+  "claim_type": "warranty_claim",
+  "difficulty": "medium",
+  "messy_features": [
+    "explicit_exclusion_clause"
+  ],
+  "receipt_text": "BRIGHTHOME APPLIANCES\n123 Market Street\nDATE: 2026-01-30\n--------------------------------\nBlender Pro            1 x $129.00  $129.0O\nSUBTOTAL               $129.00\nTAX (9%)               $11.61\nTOTAL                  $140.61\n--------------------------------\nThank you for shopping with us.",
+  "policy_text": "[W-1] Warranty covers manufacturing defects for 180 days from purchase.\n[X-1] Water damage and liquid exposure are NOT covered.",
+  "description": "My blender pro was damaged by water damage. I am claiming under warranty.",
+  "purchase_date": "2026-01-30",
+  "claim_date": "2026-03-08",
+  "amount_claimed": "140.61",
+  "gold_receipt": {
+    "receipt_id": "R-1022",
+    "merchant": "BrightHome Appliances",
+    "purchase_date": "2026-01-30",
+    "line_items": [
+      {
+        "name": "Blender Pro",
+        "quantity": 1,
+        "unit_price": "129.00",
+        "total": "129.00"
+      }
+    ],
+    "subtotal": "129.00",
+    "tax": "11.61",
+    "total": "140.61",
+    "currency": "USD"
+  },
+  "printed_receipt": {
+    "receipt_id": "R-1022",
+    "merchant": "BrightHome Appliances",
+    "purchase_date": "2026-01-30",
+    "line_items": [
+      {
+        "name": "Blender Pro",
+        "quantity": 1,
+        "unit_price": "129.00",
+        "total": "129.00"
+      }
+    ],
+    "subtotal": "129.00",
+    "tax": "11.61",
+    "total": "140.61",
+    "currency": "USD"
+  },
+  "gold_policy_clauses": [
+    {
+      "clause_id": "W-1",
+      "text": "Warranty covers manufacturing defects for 180 days from purchase.",
+      "kind": "warranty_window",
+      "window_days": 180,
+      "applies_to": "Blender Pro"
+    },
+    {
+      "clause_id": "X-1",
+      "text": "Water damage and liquid exposure are NOT covered.",
+      "kind": "exclusion",
+      "window_days": null,
+      "applies_to": "water damage"
+    }
+  ],
+  "ground_truth": {
+    "decision": "DENY",
+    "verification_passed": false,
+    "expected_discrepancies": [
+      "exclusion"
+    ],
+    "expected_checks": {
+      "claim_window": true,
+      "line_item_sums": true,
+      "total_math": true,
+      "exclusion": false,
+      "amount_claimed": true
+    },
+    "rationale": "Claim cause (water damage) is explicitly excluded by clause X-1."
+  }
+}

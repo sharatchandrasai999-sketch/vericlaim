@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "case_id": "VC-036",
+  "category": "standard",
+  "archetype": "missing_date_review",
+  "claim_type": "warranty_claim",
+  "difficulty": "medium",
+  "messy_features": [
+    "missing_purchase_date",
+    "partial_item_name"
+  ],
+  "receipt_text": "ACME ELECTRONICS\n123 Market Street\nDATE: ____-__-__\n--------------------------------\nWirel...Mouse          1 x $29.99  $29.99\nSUBTOTAL               $29.99\nTAX (9%)               $2.70\nTOTAL                  $32.69\n--------------------------------\nThank you for shopping with us.",
+  "policy_text": "[W-1] Warranty covers manufacturing defects for 365 days from purchase.",
+  "description": "My wireless mouse stopped working. The receipt date is unreadable.",
+  "purchase_date": "2026-03-17",
+  "claim_date": "2026-08-12",
+  "amount_claimed": "32.69",
+  "gold_receipt": {
+    "receipt_id": "R-1036",
+    "merchant": "Acme Electronics",
+    "purchase_date": "2026-03-17",
+    "line_items": [
+      {
+        "name": "Wireless Mouse",
+        "quantity": 1,
+        "unit_price": "29.99",
+        "total": "29.99"
+      }
+    ],
+    "subtotal": "29.99",
+    "tax": "2.70",
+    "total": "32.69",
+    "currency": "USD"
+  },
+  "printed_receipt": {
+    "receipt_id": "R-1036",
+    "merchant": "Acme Electronics",
+    "purchase_date": null,
+    "line_items": [
+      {
+        "name": "Wireless Mouse",
+        "quantity": 1,
+        "unit_price": "29.99",
+        "total": "29.99"
+      }
+    ],
+    "subtotal": "29.99",
+    "tax": "2.70",
+    "total": "32.69",
+    "currency": "USD"
+  },
+  "gold_policy_clauses": [
+    {
+      "clause_id": "W-1",
+      "text": "Warranty covers manufacturing defects for 365 days from purchase.",
+      "kind": "warranty_window",
+      "window_days": 365,
+      "applies_to": "Wireless Mouse"
+    }
+  ],
+  "ground_truth": {
+    "decision": "NEEDS_HUMAN_REVIEW",
+    "verification_passed": false,
+    "expected_discrepancies": [
+      "missing_purchase_date"
+    ],
+    "expected_checks": {
+      "claim_window": null,
+      "line_item_sums": true,
+      "total_math": true,
+      "exclusion": true,
+      "amount_claimed": true
+    },
+    "rationale": "Purchase date is missing from the receipt; the window cannot be checked."
+  }
+}

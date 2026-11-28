@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "case_id": "VC-027",
+  "category": "standard",
+  "archetype": "math_discrepancy_review",
+  "claim_type": "warranty_claim",
+  "difficulty": "medium",
+  "messy_features": [
+    "line_item_sum_discrepancy"
+  ],
+  "receipt_text": "BRIGHTHOME APPLIANCES\n123 Market Street\nDATE: 2026-O2-18\n--------------------------------\nBlender Pro            1 x S129.00  $119.00\nSUBTOTAL               $119.00\nTAX (9%)               $1O.71\nTOTAL                  $129.71\n--------------------------------\nThank you for shopping with us.",
+  "policy_text": "[W-1] Warranty covers manufacturing defects for 365 days from purchase.",
+  "description": "My blender pro stopped working. The receipt total looks off to me.",
+  "purchase_date": "2026-02-18",
+  "claim_date": "2026-06-23",
+  "amount_claimed": "140.61",
+  "gold_receipt": {
+    "receipt_id": "R-1027",
+    "merchant": "BrightHome Appliances",
+    "purchase_date": "2026-02-18",
+    "line_items": [
+      {
+        "name": "Blender Pro",
+        "quantity": 1,
+        "unit_price": "129.00",
+        "total": "129.00"
+      }
+    ],
+    "subtotal": "129.00",
+    "tax": "11.61",
+    "total": "140.61",
+    "currency": "USD"
+  },
+  "printed_receipt": {
+    "receipt_id": "R-1027",
+    "merchant": "BrightHome Appliances",
+    "purchase_date": "2026-02-18",
+    "line_items": [
+      {
+        "name": "Blender Pro",
+        "quantity": 1,
+        "unit_price": "129.00",
+        "total": "119.00"
+      }
+    ],
+    "subtotal": "119.00",
+    "tax": "10.71",
+    "total": "129.71",
+    "currency": "USD"
+  },
+  "gold_policy_clauses": [
+    {
+      "clause_id": "W-1",
+      "text": "Warranty covers manufacturing defects for 365 days from purchase.",
+      "kind": "warranty_window",
+      "window_days": 365,
+      "applies_to": "Blender Pro"
+    }
+  ],
+  "ground_truth": {
+    "decision": "NEEDS_HUMAN_REVIEW",
+    "verification_passed": false,
+    "expected_discrepancies": [
+      "line_item_sums",
+      "amount_claimed"
+    ],
+    "expected_checks": {
+      "claim_window": true,
+      "line_item_sums": false,
+      "total_math": true,
+      "exclusion": true,
+      "amount_claimed": false
+    },
+    "rationale": "Line-item total does not equal quantity x unit price."
+  }
+}

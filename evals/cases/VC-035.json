@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "case_id": "VC-035",
+  "category": "standard",
+  "archetype": "missing_date_review",
+  "claim_type": "warranty_claim",
+  "difficulty": "medium",
+  "messy_features": [
+    "missing_purchase_date",
+    "partial_item_name"
+  ],
+  "receipt_text": "ACME ELECTRONICS\n123 Market Street\nDATE: ____-__-__\n--------------------------------\nH*ad*hones *           1 x $99.0O  $99.O0\nSUBTOTAL               $99.00\nTAX (9%)               $8.91\nTOTAL                  $107.91\n--------------------------------\nThank you for shopping with us.",
+  "policy_text": "[W-1] Warranty covers manufacturing defects for 180 days from purchase.",
+  "description": "My headphones x stopped working. The receipt date is unreadable.",
+  "purchase_date": "2026-03-24",
+  "claim_date": "2026-07-08",
+  "amount_claimed": "107.91",
+  "gold_receipt": {
+    "receipt_id": "R-1035",
+    "merchant": "Acme Electronics",
+    "purchase_date": "2026-03-24",
+    "line_items": [
+      {
+        "name": "Headphones X",
+        "quantity": 1,
+        "unit_price": "99.00",
+        "total": "99.00"
+      }
+    ],
+    "subtotal": "99.00",
+    "tax": "8.91",
+    "total": "107.91",
+    "currency": "USD"
+  },
+  "printed_receipt": {
+    "receipt_id": "R-1035",
+    "merchant": "Acme Electronics",
+    "purchase_date": null,
+    "line_items": [
+      {
+        "name": "Headphones X",
+        "quantity": 1,
+        "unit_price": "99.00",
+        "total": "99.00"
+      }
+    ],
+    "subtotal": "99.00",
+    "tax": "8.91",
+    "total": "107.91",
+    "currency": "USD"
+  },
+  "gold_policy_clauses": [
+    {
+      "clause_id": "W-1",
+      "text": "Warranty covers manufacturing defects for 180 days from purchase.",
+      "kind": "warranty_window",
+      "window_days": 180,
+      "applies_to": "Headphones X"
+    }
+  ],
+  "ground_truth": {
+    "decision": "NEEDS_HUMAN_REVIEW",
+    "verification_passed": false,
+    "expected_discrepancies": [
+      "missing_purchase_date"
+    ],
+    "expected_checks": {
+      "claim_window": null,
+      "line_item_sums": true,
+      "total_math": true,
+      "exclusion": true,
+      "amount_claimed": true
+    },
+    "rationale": "Purchase date is missing from the receipt; the window cannot be checked."
+  }
+}

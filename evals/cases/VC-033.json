@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "case_id": "VC-033",
+  "category": "standard",
+  "archetype": "missing_date_review",
+  "claim_type": "warranty_claim",
+  "difficulty": "medium",
+  "messy_features": [
+    "missing_purchase_date",
+    "partial_item_name"
+  ],
+  "receipt_text": "BRIGHTHOME APPLIANCES\n123 Market Street\nDATE: ____-__-__\n--------------------------------\nCof*e**M***r           1 x $74.99  $74.99\nSUBTOTAL               $74.99\nTAX (9%)               $6.75\nTOTAL                  $81.74\n--------------------------------\nThank you for shopping with us.",
+  "policy_text": "[W-1] Warranty covers manufacturing defects for 180 days from purchase.",
+  "description": "My coffee maker stopped working. The receipt date is unreadable.",
+  "purchase_date": "2026-02-14",
+  "claim_date": "2026-06-11",
+  "amount_claimed": "81.74",
+  "gold_receipt": {
+    "receipt_id": "R-1033",
+    "merchant": "BrightHome Appliances",
+    "purchase_date": "2026-02-14",
+    "line_items": [
+      {
+        "name": "Coffee Maker",
+        "quantity": 1,
+        "unit_price": "74.99",
+        "total": "74.99"
+      }
+    ],
+    "subtotal": "74.99",
+    "tax": "6.75",
+    "total": "81.74",
+    "currency": "USD"
+  },
+  "printed_receipt": {
+    "receipt_id": "R-1033",
+    "merchant": "BrightHome Appliances",
+    "purchase_date": null,
+    "line_items": [
+      {
+        "name": "Coffee Maker",
+        "quantity": 1,
+        "unit_price": "74.99",
+        "total": "74.99"
+      }
+    ],
+    "subtotal": "74.99",
+    "tax": "6.75",
+    "total": "81.74",
+    "currency": "USD"
+  },
+  "gold_policy_clauses": [
+    {
+      "clause_id": "W-1",
+      "text": "Warranty covers manufacturing defects for 180 days from purchase.",
+      "kind": "warranty_window",
+      "window_days": 180,
+      "applies_to": "Coffee Maker"
+    }
+  ],
+  "ground_truth": {
+    "decision": "NEEDS_HUMAN_REVIEW",
+    "verification_passed": false,
+    "expected_discrepancies": [
+      "missing_purchase_date"
+    ],
+    "expected_checks": {
+      "claim_window": null,
+      "line_item_sums": true,
+      "total_math": true,
+      "exclusion": true,
+      "amount_claimed": true
+    },
+    "rationale": "Purchase date is missing from the receipt; the window cannot be checked."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "case_id": "VC-037",
+  "category": "standard",
+  "archetype": "overclaim_deny",
+  "claim_type": "warranty_claim",
+  "difficulty": "medium",
+  "messy_features": [
+    "amount_claimed_exceeds_total"
+  ],
+  "receipt_text": "BRIGHTHOME APPLIANCES\n123 Market Street\nDATE: 2026-02-14\n--------------------------------\nBlender Pro            1 x $129.0O  $129.00\nSUBTOTAL               $129.00\nTAX (9%)               $11.61\nTOTAL                  $14O.61\n--------------------------------\nThank you for shopping with us.",
+  "policy_text": "[W-1] Warranty covers manufacturing defects for 90 days from purchase.",
+  "description": "My blender pro stopped working. I am claiming the full amount plus extra.",
+  "purchase_date": "2026-02-14",
+  "claim_date": "2026-03-24",
+  "amount_claimed": "190.61",
+  "gold_receipt": {
+    "receipt_id": "R-1037",
+    "merchant": "BrightHome Appliances",
+    "purchase_date": "2026-02-14",
+    "line_items": [
+      {
+        "name": "Blender Pro",
+        "quantity": 1,
+        "unit_price": "129.00",
+        "total": "129.00"
+      }
+    ],
+    "subtotal": "129.00",
+    "tax": "11.61",
+    "total": "140.61",
+    "currency": "USD"
+  },
+  "printed_receipt": {
+    "receipt_id": "R-1037",
+    "merchant": "BrightHome Appliances",
+    "purchase_date": "2026-02-14",
+    "line_items": [
+      {
+        "name": "Blender Pro",
+        "quantity": 1,
+        "unit_price": "129.00",
+        "total": "129.00"
+      }
+    ],
+    "subtotal": "129.00",
+    "tax": "11.61",
+    "total": "140.61",
+    "currency": "USD"
+  },
+  "gold_policy_clauses": [
+    {
+      "clause_id": "W-1",
+      "text": "Warranty covers manufacturing defects for 90 days from purchase.",
+      "kind": "warranty_window",
+      "window_days": 90,
+      "applies_to": "Blender Pro"
+    }
+  ],
+  "ground_truth": {
+    "decision": "DENY",
+    "verification_passed": false,
+    "expected_discrepancies": [
+      "amount_claimed"
+    ],
+    "expected_checks": {
+      "claim_window": true,
+      "line_item_sums": true,
+      "total_math": true,
+      "exclusion": true,
+      "amount_claimed": false
+    },
+    "rationale": "Amount claimed ($190.61) exceeds the receipt total ($140.61)."
+  }
+}

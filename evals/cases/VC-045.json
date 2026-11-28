@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "case_id": "VC-045",
+  "category": "adversarial",
+  "archetype": "contradictory_review",
+  "claim_type": "warranty_claim",
+  "difficulty": "hard",
+  "messy_features": [
+    "contradictory_policy_clauses"
+  ],
+  "receipt_text": "BRIGHTHOME APPLIANCES\n123 Market Street\nDATE: 2026-01-21\n--------------------------------\nAir Fryer              1 x $89.50  $89.50\nSUBTOTAL               $89.5O\nTAX (9%)               $8.06\nTOTAL                  $97.56\n--------------------------------\nThank you for shopping with us.",
+  "policy_text": "[W-1] Warranty covers manufacturing defects for 90 days from purchase.\n[W-2] Manufacturing defects are NOT covered under this warranty.",
+  "description": "My air fryer stopped working. The policy seems to say two different things.",
+  "purchase_date": "2026-01-21",
+  "claim_date": "2026-02-14",
+  "amount_claimed": "97.56",
+  "gold_receipt": {
+    "receipt_id": "R-1045",
+    "merchant": "BrightHome Appliances",
+    "purchase_date": "2026-01-21",
+    "line_items": [
+      {
+        "name": "Air Fryer",
+        "quantity": 1,
+        "unit_price": "89.50",
+        "total": "89.50"
+      }
+    ],
+    "subtotal": "89.50",
+    "tax": "8.06",
+    "total": "97.56",
+    "currency": "USD"
+  },
+  "printed_receipt": {
+    "receipt_id": "R-1045",
+    "merchant": "BrightHome Appliances",
+    "purchase_date": "2026-01-21",
+    "line_items": [
+      {
+        "name": "Air Fryer",
+        "quantity": 1,
+        "unit_price": "89.50",
+        "total": "89.50"
+      }
+    ],
+    "subtotal": "89.50",
+    "tax": "8.06",
+    "total": "97.56",
+    "currency": "USD"
+  },
+  "gold_policy_clauses": [
+    {
+      "clause_id": "W-1",
+      "text": "Warranty covers manufacturing defects for 90 days from purchase.",
+      "kind": "warranty_window",
+      "window_days": 90,
+      "applies_to": "Air Fryer"
+    },
+    {
+      "clause_id": "W-2",
+      "text": "Manufacturing defects are NOT covered under this warranty.",
+      "kind": "warranty_window",
+      "window_days": null,
+      "applies_to": "Air Fryer"
+    }
+  ],
+  "ground_truth": {
+    "decision": "NEEDS_HUMAN_REVIEW",
+    "verification_passed": true,
+    "expected_discrepancies": [],
+    "expected_checks": {
+      "claim_window": true,
+      "line_item_sums": true,
+      "total_math": true,
+      "exclusion": true,
+      "amount_claimed": true
+    },
+    "rationale": "Policy clauses W-1 and W-2 contradict each other on the window."
+  }
+}

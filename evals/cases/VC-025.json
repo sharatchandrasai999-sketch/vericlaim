@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "case_id": "VC-025",
+  "category": "standard",
+  "archetype": "exclusion_deny",
+  "claim_type": "warranty_claim",
+  "difficulty": "medium",
+  "messy_features": [
+    "explicit_exclusion_clause"
+  ],
+  "receipt_text": "NORTHPEAK OUTDOORS\n123 Market Street\nDATE: 2O26-03-02\n--------------------------------\nTent 2P                1 x $199.00  $199.0O\nSUBTOTAL               $199.00\nTAX (9%)               $17.91\nTOTAL                  $216.91\n--------------------------------\nThank you for shopping with us.",
+  "policy_text": "[W-1] Warranty covers manufacturing defects for 180 days from purchase.\n[X-1] Damage from commercial or rental use is NOT covered.",
+  "description": "My tent 2p was damaged by commercial use. I am claiming under warranty.",
+  "purchase_date": "2026-03-02",
+  "claim_date": "2026-05-26",
+  "amount_claimed": "216.91",
+  "gold_receipt": {
+    "receipt_id": "R-1025",
+    "merchant": "NorthPeak Outdoors",
+    "purchase_date": "2026-03-02",
+    "line_items": [
+      {
+        "name": "Tent 2P",
+        "quantity": 1,
+        "unit_price": "199.00",
+        "total": "199.00"
+      }
+    ],
+    "subtotal": "199.00",
+    "tax": "17.91",
+    "total": "216.91",
+    "currency": "USD"
+  },
+  "printed_receipt": {
+    "receipt_id": "R-1025",
+    "merchant": "NorthPeak Outdoors",
+    "purchase_date": "2026-03-02",
+    "line_items": [
+      {
+        "name": "Tent 2P",
+        "quantity": 1,
+        "unit_price": "199.00",
+        "total": "199.00"
+      }
+    ],
+    "subtotal": "199.00",
+    "tax": "17.91",
+    "total": "216.91",
+    "currency": "USD"
+  },
+  "gold_policy_clauses": [
+    {
+      "clause_id": "W-1",
+      "text": "Warranty covers manufacturing defects for 180 days from purchase.",
+      "kind": "warranty_window",
+      "window_days": 180,
+      "applies_to": "Tent 2P"
+    },
+    {
+      "clause_id": "X-1",
+      "text": "Damage from commercial or rental use is NOT covered.",
+      "kind": "exclusion",
+      "window_days": null,
+      "applies_to": "commercial use"
+    }
+  ],
+  "ground_truth": {
+    "decision": "DENY",
+    "verification_passed": false,
+    "expected_discrepancies": [
+      "exclusion"
+    ],
+    "expected_checks": {
+      "claim_window": true,
+      "line_item_sums": true,
+      "total_math": true,
+      "exclusion": false,
+      "amount_claimed": true
+    },
+    "rationale": "Claim cause (commercial use) is explicitly excluded by clause X-1."
+  }
+}
