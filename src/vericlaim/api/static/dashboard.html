@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeriClaim — Dashboard</title>
+<style>
+  :root { --bg: #f6f5f1; --card: #fff; --ink: #1c1c1a; --muted: #6b6a66; --line: #e3e1db; --accent: #2563eb; --green: #15803d; --red: #b91c1c; --amber: #b45309; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, sans-serif; }
+  header { padding: 20px 28px; border-bottom: 1px solid var(--line); background: var(--card); }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 2px 0 0; color: var(--muted); }
+  main { max-width: 1100px; margin: 0 auto; padding: 20px 28px 40px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .card b { display: block; font-size: 26px; }
+  .card span { color: var(--muted); font-size: 13px; }
+  h2 { font-size: 17px; margin: 28px 0 10px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #faf9f6; cursor: pointer; }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .APPROVE { background: #dcfce7; color: var(--green); }
+  .DENY { background: #fee2e2; color: var(--red); }
+  .NEEDS_HUMAN_REVIEW { background: #fef3c7; color: var(--amber); }
+  form { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 10px; }
+  label { font-size: 13px; color: var(--muted); }
+  input, textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+  textarea { min-height: 110px; font-family: ui-monospace, monospace; font-size: 13px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  button { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 9px 16px; font: inherit; cursor: pointer; }
+  button.small { padding: 4px 10px; font-size: 13px; margin-right: 6px; }
+  button.deny { background: var(--red); }
+  button:disabled { opacity: 0.5; cursor: default; }
+  #detail, #result { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-top: 12px; white-space: pre-wrap; font-size: 14px; }
+  #detail:empty, #result:empty { display: none; }
+  .muted { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>VeriClaim</h1>
+  <p>Autonomous Consumer &amp; Warranty Dispute Adjudicator — live dashboard</p>
+</header>
+<main>
+  <div class="cards" id="cards"></div>
+
+  <h2>Submit a claim</h2>
+  <form id="claim-form">
+    <label>Receipt text
+      <textarea name="receipt_text" required>ACME ELECTRONICS
+123 Market Street
+DATE: 2026-01-10
+--------------------------------
+Headphones X           1 x $99.00  $99.00
+SUBTOTAL               $99.00
+TAX (9%)               $8.91
+TOTAL                  $107.91
+--------------------------------
+Thank you for shopping with us.</textarea>
+    </label>
+    <label>Policy text
+      <textarea name="policy_text" style="min-height:60px" required>[W-1] Warranty covers manufacturing defects for 365 days from purchase.</textarea>
+    </label>
+    <label>Description
+      <input name="description" value="My headphones stopped working." required>
+    </label>
+    <div class="row">
+      <label>Claim date <input name="claim_date" type="date" value="2026-03-10" required></label>
+      <label>Amount claimed <input name="amount_claimed" value="99.00" required></label>
+      <label>Claim ID <input name="claim_id" value="DEMO-001" required></label>
+    </div>
+    <div><button type="submit">Adjudicate</button></div>
+  </form>
+  <div id="result"></div>
+
+  <h2>Human review queue <span class="muted" id="queue-count"></span></h2>
+  <label>Reviewer <input id="reviewer" value="reviewer" style="max-width:220px"></label>
+  <table id="queue"><thead><tr><th>Claim</th><th>Rationale</th><th>Checks</th><th></th></tr></thead><tbody></tbody></table>
+
+  <h2>Recent claims</h2>
+  <table id="recent"><thead><tr><th>Claim</th><th>Decision</th><th>Confidence</th><th>Cost</th><th>Latency</th></tr></thead><tbody></tbody></table>
+  <div id="detail"></div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const pill = (d) => `<span class="pill ${d}">${d}</span>`;
+const checks = (r) => (r.verification.checks || []).map(c => `${c.check_id}:${c.passed ? 'pass' : 'FAIL'}`).join(', ');
+
+async function loadMetrics() {
+  const m = await (await fetch('/v1/metrics')).json();
+  $('#cards').innerHTML = `
+    <div class="card"><b>${m.total_claims}</b><span>total claims</span></div>
+    <div class="card"><b>${m.by_decision.APPROVE || 0}</b><span>approved</span></div>
+    <div class="card"><b>${m.by_decision.DENY || 0}</b><span>denied</span></div>
+    <div class="card"><b>${m.human_review_pending}</b><span>awaiting human review</span></div>
+    <div class="card"><b>${m.p95_latency_ms.toFixed(1)} ms</b><span>p95 latency</span></div>
+    <div class="card"><b>$${Number(m.total_cost_usd).toFixed(4)}</b><span>total cost</span></div>
+    <div class="card"><b>${(m.cache_hit_rate * 100).toFixed(0)}%</b><span>cache hit rate</span></div>`;
+}
+
+async function loadQueue() {
+  const q = await (await fetch('/v1/review-queue')).json();
+  $('#queue-count').textContent = `(${q.length} pending)`;
+  $('#queue tbody').innerHTML = q.map(r => `<tr>
+    <td>${r.claim_id}</td><td>${r.rationale}</td><td>${checks(r)}</td>
+    <td><button class="small" onclick="review('${r.claim_id}','APPROVE')">Approve</button>
+    <button class="small deny" onclick="review('${r.claim_id}','DENY')">Deny</button></td>
+  </tr>`).join('') || '<tr><td colspan="4" class="muted">Queue is empty.</td></tr>';
+}
+
+async function loadRecent() {
+  const rows = await (await fetch('/v1/claims?limit=20')).json();
+  $('#recent tbody').innerHTML = rows.map(r => `<tr onclick="showDetail('${r.claim_id}')">
+    <td>${r.claim_id}</td><td>${pill(r.decision)}</td><td>${r.confidence.toFixed(2)}</td>
+    <td>$${Number(r.cost.cost_usd).toFixed(4)}</td><td>${r.latency_ms.toFixed(1)} ms</td>
+  </tr>`).join('') || '<tr><td colspan="5" class="muted">No claims yet — submit one above.</td></tr>';
+}
+
+async function showDetail(id) {
+  const r = await (await fetch('/v1/claims/' + encodeURIComponent(id))).json();
+  $('#detail').textContent = JSON.stringify({
+    claim_id: r.claim_id, decision: r.decision, state: r.state,
+    confidence: r.confidence, rationale: r.rationale, model_used: r.model_used,
+    verification: r.verification, cost: r.cost,
+    review_status: r.review_status, final_decision: r.final_decision,
+    reviewer: r.reviewer, review_note: r.review_note, audit_trail: r.audit_trail,
+  }, null, 2);
+}
+
+async function review(id, decision) {
+  const reviewer = $('#reviewer').value || 'reviewer';
+  const note = prompt('Review note (optional):') || '';
+  const res = await fetch(`/v1/claims/${encodeURIComponent(id)}/review`, {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({decision, reviewer, note}),
+  });
+  if (!res.ok) { alert('Review failed: ' + (await res.text())); return; }
+  refresh();
+}
+
+$('#claim-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const body = Object.fromEntries(fd.entries());
+  const res = await fetch('/v1/claims/adjudicate-raw', {
+    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body),
+  });
+  const r = await res.json();
+  $('#result').textContent = res.ok
+    ? `${r.claim_id}: ${r.decision} — ${r.rationale}\nChecks: ${checks(r)}\nModel: ${r.model_used}  Cost: $${r.cost.cost_usd}  Latency: ${r.latency_ms.toFixed(1)} ms`
+    : 'Error: ' + JSON.stringify(r);
+  refresh();
+});
+
+function refresh() { loadMetrics(); loadQueue(); loadRecent(); }
+refresh();
+setInterval(refresh, 10000);
+</script>
+</body>
+</html>
