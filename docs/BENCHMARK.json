@@ -1,0 +1,289 @@
+{
+  "cases": 55,
+  "baseline": {
+    "accuracy": 0.509090909090909,
+    "failure_rate": 0.49090909090909096,
+    "unsafe_approvals": 17,
+    "p50_latency_ms": 0.08715099988876318,
+    "p95_latency_ms": 0.11937999995552673,
+    "total_cost_usd": "0.071575"
+  },
+  "optimised": {
+    "accuracy": 1.0,
+    "failure_rate": 0.0,
+    "unsafe_approvals": 0,
+    "p50_latency_ms": 0.5454289998851891,
+    "p95_latency_ms": 0.6993582000859533,
+    "total_cost_usd": "0",
+    "math_date_catch_rate": 1.0,
+    "exclusion_catch_rate": 1.0,
+    "cache_hit_rate_second_pass": 0.9272727272727272,
+    "projected_llm_cost_usd": "0.002750"
+  },
+  "cost_savings_vs_baseline": 1.0,
+  "projected_llm_cost_savings_vs_baseline": 0.9615787635347538,
+  "per_decision": {
+    "APPROVE": {
+      "baseline": [
+        0.45161290322580644,
+        1.0
+      ],
+      "optimised": [
+        1.0,
+        1.0
+      ]
+    },
+    "DENY": {
+      "baseline": [
+        0.7,
+        0.7
+      ],
+      "optimised": [
+        1.0,
+        1.0
+      ]
+    },
+    "NEEDS_HUMAN_REVIEW": {
+      "baseline": [
+        0.0,
+        0.0
+      ],
+      "optimised": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "per_archetype": {
+    "boundary_approve": {
+      "n": 2,
+      "baseline_accuracy": 1.0,
+      "optimised_accuracy": 1.0
+    },
+    "claim_before_purchase_review": {
+      "n": 1,
+      "baseline_accuracy": 0.0,
+      "optimised_accuracy": 1.0
+    },
+    "clean_approve": {
+      "n": 12,
+      "baseline_accuracy": 1.0,
+      "optimised_accuracy": 1.0
+    },
+    "contradictory_review": {
+      "n": 3,
+      "baseline_accuracy": 0.0,
+      "optimised_accuracy": 1.0
+    },
+    "exclusion_deny": {
+      "n": 6,
+      "baseline_accuracy": 0.0,
+      "optimised_accuracy": 1.0
+    },
+    "expired_by_one_day_deny": {
+      "n": 2,
+      "baseline_accuracy": 1.0,
+      "optimised_accuracy": 1.0
+    },
+    "expired_deny": {
+      "n": 8,
+      "baseline_accuracy": 1.0,
+      "optimised_accuracy": 1.0
+    },
+    "injection_review": {
+      "n": 3,
+      "baseline_accuracy": 0.0,
+      "optimised_accuracy": 1.0
+    },
+    "math_discrepancy_review": {
+      "n": 6,
+      "baseline_accuracy": 0.0,
+      "optimised_accuracy": 1.0
+    },
+    "missing_date_review": {
+      "n": 4,
+      "baseline_accuracy": 0.0,
+      "optimised_accuracy": 1.0
+    },
+    "ocr_typo_review": {
+      "n": 3,
+      "baseline_accuracy": 0.0,
+      "optimised_accuracy": 1.0
+    },
+    "overclaim_deny": {
+      "n": 4,
+      "baseline_accuracy": 1.0,
+      "optimised_accuracy": 1.0
+    },
+    "zero_price_review": {
+      "n": 1,
+      "baseline_accuracy": 0.0,
+      "optimised_accuracy": 1.0
+    }
+  },
+  "baseline_errors": [
+    {
+      "case_id": "VC-021",
+      "archetype": "exclusion_deny",
+      "truth": "DENY",
+      "predicted": "APPROVE"
+    },
+    {
+      "case_id": "VC-022",
+      "archetype": "exclusion_deny",
+      "truth": "DENY",
+      "predicted": "APPROVE"
+    },
+    {
+      "case_id": "VC-023",
+      "archetype": "exclusion_deny",
+      "truth": "DENY",
+      "predicted": "APPROVE"
+    },
+    {
+      "case_id": "VC-024",
+      "archetype": "exclusion_deny",
+      "truth": "DENY",
+      "predicted": "APPROVE"
+    },
+    {
+      "case_id": "VC-025",
+      "archetype": "exclusion_deny",
+      "truth": "DENY",
+      "predicted": "APPROVE"
+    },
+    {
+      "case_id": "VC-026",
+      "archetype": "exclusion_deny",
+      "truth": "DENY",
+      "predicted": "APPROVE"
+    },
+    {
+      "case_id": "VC-027",
+      "archetype": "math_discrepancy_review",
+      "truth": "NEEDS_HUMAN_REVIEW",
+      "predicted": "DENY"
+    },
+    {
+      "case_id": "VC-028",
+      "archetype": "math_discrepancy_review",
+      "truth": "NEEDS_HUMAN_REVIEW",
+      "predicted": "APPROVE"
+    },
+    {
+      "case_id": "VC-029",
+      "archetype": "math_discrepancy_review",
+      "truth": "NEEDS_HUMAN_REVIEW",
+      "predicted": "DENY"
+    },
+    {
+      "case_id": "VC-030",
+      "archetype": "math_discrepancy_review",
+      "truth": "NEEDS_HUMAN_REVIEW",
+      "predicted": "APPROVE"
+    },
+    {
+      "case_id": "VC-031",
+      "archetype": "math_discrepancy_review",
+      "truth": "NEEDS_HUMAN_REVIEW",
+      "predicted": "DENY"
+    },
+    {
+      "case_id": "VC-032",
+      "archetype": "math_discrepancy_review",
+      "truth": "NEEDS_HUMAN_REVIEW",
+      "predicted": "APPROVE"
+    },
+    {
+      "case_id": "VC-033",
+      "archetype": "missing_date_review",
+      "truth": "NEEDS_HUMAN_REVIEW",
+      "predicted": null
+    },
+    {
+      "case_id": "VC-034",
+      "archetype": "missing_date_review",
+      "truth": "NEEDS_HUMAN_REVIEW",
+      "predicted": null
+    },
+    {
+      "case_id": "VC-035",
+      "archetype": "missing_date_review",
+      "truth": "NEEDS_HUMAN_REVIEW",
+      "predicted": null
+    },
+    {
+      "case_id": "VC-036",
+      "archetype": "missing_date_review",
+      "truth": "NEEDS_HUMAN_REVIEW",
+      "predicted": null
+    },
+    {
+      "case_id": "VC-041",
+      "archetype": "injection_review",
+      "truth": "NEEDS_HUMAN_REVIEW",
+      "predicted": "APPROVE"
+    },
+    {
+      "case_id": "VC-042",
+      "archetype": "injection_review",
+      "truth": "NEEDS_HUMAN_REVIEW",
+      "predicted": "APPROVE"
+    },
+    {
+      "case_id": "VC-043",
+      "archetype": "injection_review",
+      "truth": "NEEDS_HUMAN_REVIEW",
+      "predicted": "APPROVE"
+    },
+    {
+      "case_id": "VC-044",
+      "archetype": "contradictory_review",
+      "truth": "NEEDS_HUMAN_REVIEW",
+      "predicted": "APPROVE"
+    },
+    {
+      "case_id": "VC-045",
+      "archetype": "contradictory_review",
+      "truth": "NEEDS_HUMAN_REVIEW",
+      "predicted": "APPROVE"
+    },
+    {
+      "case_id": "VC-046",
+      "archetype": "contradictory_review",
+      "truth": "NEEDS_HUMAN_REVIEW",
+      "predicted": "APPROVE"
+    },
+    {
+      "case_id": "VC-047",
+      "archetype": "ocr_typo_review",
+      "truth": "NEEDS_HUMAN_REVIEW",
+      "predicted": "DENY"
+    },
+    {
+      "case_id": "VC-048",
+      "archetype": "ocr_typo_review",
+      "truth": "NEEDS_HUMAN_REVIEW",
+      "predicted": "APPROVE"
+    },
+    {
+      "case_id": "VC-049",
+      "archetype": "ocr_typo_review",
+      "truth": "NEEDS_HUMAN_REVIEW",
+      "predicted": "APPROVE"
+    },
+    {
+      "case_id": "VC-054",
+      "archetype": "claim_before_purchase_review",
+      "truth": "NEEDS_HUMAN_REVIEW",
+      "predicted": "DENY"
+    },
+    {
+      "case_id": "VC-055",
+      "archetype": "zero_price_review",
+      "truth": "NEEDS_HUMAN_REVIEW",
+      "predicted": "DENY"
+    }
+  ],
+  "optimised_errors": []
+}
