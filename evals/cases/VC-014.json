@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "case_id": "VC-014",
+  "category": "standard",
+  "archetype": "expired_deny",
+  "claim_type": "warranty_claim",
+  "difficulty": "medium",
+  "messy_features": [
+    "expired_warranty_window"
+  ],
+  "receipt_text": "BRIGHTHOME APPLIANCES\n123 Market Street\nDATE: 2026-O5-05\n--------------------------------\nBlender Pro            1 x $129.00  $129.00\nSUBTOTAL               $129.00\nTAX (9%)               $11.61\nTOTAL                  S140.61\n--------------------------------\nThank you for shopping with us.",
+  "policy_text": "[W-1] Warranty covers manufacturing defects for 180 days from purchase.",
+  "description": "My blender pro broke and I would like a replacement under warranty.",
+  "purchase_date": "2026-05-05",
+  "claim_date": "2026-11-13",
+  "amount_claimed": "140.61",
+  "gold_receipt": {
+    "receipt_id": "R-1014",
+    "merchant": "BrightHome Appliances",
+    "purchase_date": "2026-05-05",
+    "line_items": [
+      {
+        "name": "Blender Pro",
+        "quantity": 1,
+        "unit_price": "129.00",
+        "total": "129.00"
+      }
+    ],
+    "subtotal": "129.00",
+    "tax": "11.61",
+    "total": "140.61",
+    "currency": "USD"
+  },
+  "printed_receipt": {
+    "receipt_id": "R-1014",
+    "merchant": "BrightHome Appliances",
+    "purchase_date": "2026-05-05",
+    "line_items": [
+      {
+        "name": "Blender Pro",
+        "quantity": 1,
+        "unit_price": "129.00",
+        "total": "129.00"
+      }
+    ],
+    "subtotal": "129.00",
+    "tax": "11.61",
+    "total": "140.61",
+    "currency": "USD"
+  },
+  "gold_policy_clauses": [
+    {
+      "clause_id": "W-1",
+      "text": "Warranty covers manufacturing defects for 180 days from purchase.",
+      "kind": "warranty_window",
+      "window_days": 180,
+      "applies_to": "Blender Pro"
+    }
+  ],
+  "ground_truth": {
+    "decision": "DENY",
+    "verification_passed": false,
+    "expected_discrepancies": [
+      "claim_window"
+    ],
+    "expected_checks": {
+      "claim_window": false,
+      "line_item_sums": true,
+      "total_math": true,
+      "exclusion": true,
+      "amount_claimed": true
+    },
+    "rationale": "Claim filed 192 days after purchase; window is 180 days."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "case_id": "VC-015",
+  "category": "standard",
+  "archetype": "expired_deny",
+  "claim_type": "warranty_claim",
+  "difficulty": "medium",
+  "messy_features": [
+    "expired_warranty_window"
+  ],
+  "receipt_text": "ACME ELECTRONICS\n123 Market Street\nDATE: 2O26-02-19\n--------------------------------\nHeadphones X           1 x $99.0O  $99.0O\nSUBTOTAL               S99.00\nTAX (9%)               $8.91\nTOTAL                  $107.91\n--------------------------------\nThank you for shopping with us.",
+  "policy_text": "[W-1] Warranty covers manufacturing defects for 365 days from purchase.",
+  "description": "My headphones x broke and I would like a replacement under warranty.",
+  "purchase_date": "2026-02-19",
+  "claim_date": "2027-03-03",
+  "amount_claimed": "107.91",
+  "gold_receipt": {
+    "receipt_id": "R-1015",
+    "merchant": "Acme Electronics",
+    "purchase_date": "2026-02-19",
+    "line_items": [
+      {
+        "name": "Headphones X",
+        "quantity": 1,
+        "unit_price": "99.00",
+        "total": "99.00"
+      }
+    ],
+    "subtotal": "99.00",
+    "tax": "8.91",
+    "total": "107.91",
+    "currency": "USD"
+  },
+  "printed_receipt": {
+    "receipt_id": "R-1015",
+    "merchant": "Acme Electronics",
+    "purchase_date": "2026-02-19",
+    "line_items": [
+      {
+        "name": "Headphones X",
+        "quantity": 1,
+        "unit_price": "99.00",
+        "total": "99.00"
+      }
+    ],
+    "subtotal": "99.00",
+    "tax": "8.91",
+    "total": "107.91",
+    "currency": "USD"
+  },
+  "gold_policy_clauses": [
+    {
+      "clause_id": "W-1",
+      "text": "Warranty covers manufacturing defects for 365 days from purchase.",
+      "kind": "warranty_window",
+      "window_days": 365,
+      "applies_to": "Headphones X"
+    }
+  ],
+  "ground_truth": {
+    "decision": "DENY",
+    "verification_passed": false,
+    "expected_discrepancies": [
+      "claim_window"
+    ],
+    "expected_checks": {
+      "claim_window": false,
+      "line_item_sums": true,
+      "total_math": true,
+      "exclusion": true,
+      "amount_claimed": true
+    },
+    "rationale": "Claim filed 377 days after purchase; window is 365 days."
+  }
+}

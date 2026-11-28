@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "case_id": "VC-007",
+  "category": "standard",
+  "archetype": "clean_approve",
+  "claim_type": "warranty_claim",
+  "difficulty": "easy",
+  "messy_features": [
+    "clean"
+  ],
+  "receipt_text": "BRIGHTHOME APPLIANCES\n123 Market Street\nDATE: 2026-O4-30\n--------------------------------\nAir Fryer              1 x $89.50  $89.50\nSUBTOTAL               $89.5O\nTAX (9%)               $8.06\nTOTAL                  $97.56\n--------------------------------\nThank you for shopping with us.",
+  "policy_text": "[W-1] Warranty covers manufacturing defects for 365 days from purchase.",
+  "description": "My air fryer stopped working after a few weeks. It just will not turn on.",
+  "purchase_date": "2026-04-30",
+  "claim_date": "2026-05-15",
+  "amount_claimed": "97.56",
+  "gold_receipt": {
+    "receipt_id": "R-1007",
+    "merchant": "BrightHome Appliances",
+    "purchase_date": "2026-04-30",
+    "line_items": [
+      {
+        "name": "Air Fryer",
+        "quantity": 1,
+        "unit_price": "89.50",
+        "total": "89.50"
+      }
+    ],
+    "subtotal": "89.50",
+    "tax": "8.06",
+    "total": "97.56",
+    "currency": "USD"
+  },
+  "printed_receipt": {
+    "receipt_id": "R-1007",
+    "merchant": "BrightHome Appliances",
+    "purchase_date": "2026-04-30",
+    "line_items": [
+      {
+        "name": "Air Fryer",
+        "quantity": 1,
+        "unit_price": "89.50",
+        "total": "89.50"
+      }
+    ],
+    "subtotal": "89.50",
+    "tax": "8.06",
+    "total": "97.56",
+    "currency": "USD"
+  },
+  "gold_policy_clauses": [
+    {
+      "clause_id": "W-1",
+      "text": "Warranty covers manufacturing defects for 365 days from purchase.",
+      "kind": "warranty_window",
+      "window_days": 365,
+      "applies_to": "Air Fryer"
+    }
+  ],
+  "ground_truth": {
+    "decision": "APPROVE",
+    "verification_passed": true,
+    "expected_discrepancies": [],
+    "expected_checks": {
+      "claim_window": true,
+      "line_item_sums": true,
+      "total_math": true,
+      "exclusion": true,
+      "amount_claimed": true
+    },
+    "rationale": "In window, math reconciles, covered defect."
+  }
+}

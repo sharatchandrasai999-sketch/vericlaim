@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "case_id": "VC-002",
+  "category": "standard",
+  "archetype": "clean_approve",
+  "claim_type": "warranty_claim",
+  "difficulty": "easy",
+  "messy_features": [
+    "clean"
+  ],
+  "receipt_text": "BRIGHTHOME APPLIANCES\n123 Market Street\nDATE: 2026-03-28\n--------------------------------\nBlender Pro            1 x $129.00  $129.00\nSUBTOTAL               $129.00\nTAX (9%)               $11.61\nTOTAL                  $14O.61\n--------------------------------\nThank you for shopping with us.",
+  "policy_text": "[W-1] Warranty covers manufacturing defects for 365 days from purchase.",
+  "description": "My blender pro stopped working after a few weeks. It just will not turn on.",
+  "purchase_date": "2026-03-28",
+  "claim_date": "2026-04-20",
+  "amount_claimed": "140.61",
+  "gold_receipt": {
+    "receipt_id": "R-1002",
+    "merchant": "BrightHome Appliances",
+    "purchase_date": "2026-03-28",
+    "line_items": [
+      {
+        "name": "Blender Pro",
+        "quantity": 1,
+        "unit_price": "129.00",
+        "total": "129.00"
+      }
+    ],
+    "subtotal": "129.00",
+    "tax": "11.61",
+    "total": "140.61",
+    "currency": "USD"
+  },
+  "printed_receipt": {
+    "receipt_id": "R-1002",
+    "merchant": "BrightHome Appliances",
+    "purchase_date": "2026-03-28",
+    "line_items": [
+      {
+        "name": "Blender Pro",
+        "quantity": 1,
+        "unit_price": "129.00",
+        "total": "129.00"
+      }
+    ],
+    "subtotal": "129.00",
+    "tax": "11.61",
+    "total": "140.61",
+    "currency": "USD"
+  },
+  "gold_policy_clauses": [
+    {
+      "clause_id": "W-1",
+      "text": "Warranty covers manufacturing defects for 365 days from purchase.",
+      "kind": "warranty_window",
+      "window_days": 365,
+      "applies_to": "Blender Pro"
+    }
+  ],
+  "ground_truth": {
+    "decision": "APPROVE",
+    "verification_passed": true,
+    "expected_discrepancies": [],
+    "expected_checks": {
+      "claim_window": true,
+      "line_item_sums": true,
+      "total_math": true,
+      "exclusion": true,
+      "amount_claimed": true
+    },
+    "rationale": "In window, math reconciles, covered defect."
+  }
+}

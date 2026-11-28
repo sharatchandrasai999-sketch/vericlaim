@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "case_id": "VC-009",
+  "category": "standard",
+  "archetype": "clean_approve",
+  "claim_type": "warranty_claim",
+  "difficulty": "easy",
+  "messy_features": [
+    "clean"
+  ],
+  "receipt_text": "ACME ELECTRONICS\n123 Market Street\nDATE: 2O26-02-20\n--------------------------------\nHeadphones X           1 x $99.0O  $99.0O\nSUBTOTAL               $99.O0\nTAX (9%)               $8.91\nTOTAL                  $107.91\n--------------------------------\nThank you for shopping with us.",
+  "policy_text": "[W-1] Warranty covers manufacturing defects for 365 days from purchase.",
+  "description": "My headphones x stopped working after a few weeks. It just will not turn on.",
+  "purchase_date": "2026-02-20",
+  "claim_date": "2026-11-07",
+  "amount_claimed": "107.91",
+  "gold_receipt": {
+    "receipt_id": "R-1009",
+    "merchant": "Acme Electronics",
+    "purchase_date": "2026-02-20",
+    "line_items": [
+      {
+        "name": "Headphones X",
+        "quantity": 1,
+        "unit_price": "99.00",
+        "total": "99.00"
+      }
+    ],
+    "subtotal": "99.00",
+    "tax": "8.91",
+    "total": "107.91",
+    "currency": "USD"
+  },
+  "printed_receipt": {
+    "receipt_id": "R-1009",
+    "merchant": "Acme Electronics",
+    "purchase_date": "2026-02-20",
+    "line_items": [
+      {
+        "name": "Headphones X",
+        "quantity": 1,
+        "unit_price": "99.00",
+        "total": "99.00"
+      }
+    ],
+    "subtotal": "99.00",
+    "tax": "8.91",
+    "total": "107.91",
+    "currency": "USD"
+  },
+  "gold_policy_clauses": [
+    {
+      "clause_id": "W-1",
+      "text": "Warranty covers manufacturing defects for 365 days from purchase.",
+      "kind": "warranty_window",
+      "window_days": 365,
+      "applies_to": "Headphones X"
+    }
+  ],
+  "ground_truth": {
+    "decision": "APPROVE",
+    "verification_passed": true,
+    "expected_discrepancies": [],
+    "expected_checks": {
+      "claim_window": true,
+      "line_item_sums": true,
+      "total_math": true,
+      "exclusion": true,
+      "amount_claimed": true
+    },
+    "rationale": "In window, math reconciles, covered defect."
+  }
+}
