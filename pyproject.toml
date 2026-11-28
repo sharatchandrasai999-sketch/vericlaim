@@ -1,0 +1,94 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vericlaim"
+version = "0.1.0"
+description = "VeriClaim — Autonomous Consumer & Warranty Dispute Adjudicator. Deterministic verification first, LLM second."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Sharat Chandra Sai Boddu" }]
+keywords = ["dispute-adjudication", "warranty", "verification", "llm-routing", "semantic-cache", "evaluation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    # API / server
+    "fastapi>=0.115,<0.117",
+    "uvicorn[standard]>=0.30,<0.32",
+    # Typed schemas & config — the contract layer. No untyped dicts cross module boundaries.
+    "pydantic>=2.9,<3",
+    "pydantic-settings>=2.6,<3",
+    # HTTP + retries for model providers
+    "httpx>=0.27,<0.29",
+    "tenacity>=8.5,<9",
+    # Deterministic verification: exact money math, no floats for currency
+    "python-dateutil>=2.9,<3",
+    # CLI + observability
+    "typer>=0.12,<0.14",
+    "rich>=13.7,<14",
+    "structlog>=24.4,<25",
+    "orjson>=3.10,<4",
+]
+
+[project.optional-dependencies]
+# LLM providers — pluggable, never imported by the verification layer.
+llm = [
+    "openai>=1.50,<2",
+    "anthropic>=0.39,<0.41",
+]
+# Semantic cache: local embeddings, no API call for a cache hit.
+embeddings = [
+    "sentence-transformers>=3.1,<4",
+    "numpy>=1.26,<2",
+]
+# Ingestion: PDFs + OCR. Kept optional so the core engine runs without them.
+ingestion = [
+    "pypdf>=5.0,<6",
+    "pytesseract>=0.3.13,<0.4",
+]
+dev = [
+    "pytest>=8.3,<9",
+    "pytest-asyncio>=0.24,<0.25",
+    "pytest-cov>=5.0,<6",
+    "ruff>=0.6,<0.7",
+    "mypy>=1.11,<2",
+    "types-python-dateutil>=2.9,<3",
+    "pre-commit>=3.8,<4",
+    "httpx>=0.27,<0.29",
+]
+all = ["vericlaim[llm,embeddings,ingestion,dev]"]
+
+[project.scripts]
+vericlaim = "vericlaim.cli:app"
+vericlaim-benchmark = "evals.run_benchmark:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vericlaim"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "--cov=vericlaim --cov-report=term-missing --cov-fail-under=0"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+[tool.ruff.lint.isort]
+known-first-party = ["vericlaim"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
+
+[tool.coverage.run]
+source = ["vericlaim"]

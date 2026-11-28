@@ -1,0 +1,29 @@
+# Phase 5: api + redis (semantic-cache backend, Phase 3).
+# Persistence is SQLite at data/vericlaim.db (mounted volume below);
+# Postgres is the production swap behind the same store interface
+# (see ADR-009).
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      VERICLAIM_REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - redis
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  redis-data:
