@@ -1,5 +1,7 @@
 # VeriClaim — Autonomous Consumer & Warranty Dispute Adjudicator
 
+[![CI](https://github.com/sharatchandrasai999-sketch/vericlaim/actions/workflows/ci.yml/badge.svg)](https://github.com/sharatchandrasai999-sketch/vericlaim/actions/workflows/ci.yml)
+
 Resolves messy billing disputes, warranty claims, and return denials by
 cross-checking noisy receipt text / OCR, multi-column vendor policy PDFs,
 and consumer-protection rules — with a deterministic rule engine that can
