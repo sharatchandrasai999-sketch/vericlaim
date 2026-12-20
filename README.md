@@ -1,11 +1,78 @@
-# VeriClaim — Autonomous Consumer & Warranty Dispute Adjudicator
+# 🧾 VeriClaim: warranty and billing disputes, decided by checks, not guesses
 
-[![CI](https://github.com/sharatchandrasai999-sketch/vericlaim/actions/workflows/ci.yml/badge.svg)](https://github.com/sharatchandrasai999-sketch/vericlaim/actions/workflows/ci.yml)
+[![CI](https://github.com/sharatchandrasai999-sketch/vericlaim/actions/workflows/ci.yml/badge.svg)](https://github.com/sharatchandrasai999-sketch/vericlaim/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.11%2B-blue) ![Pydantic](https://img.shields.io/badge/Pydantic-v2-e92063) ![FastAPI](https://img.shields.io/badge/FastAPI-API-009688) ![mypy](https://img.shields.io/badge/mypy-strict-blue) ![License](https://img.shields.io/github/license/sharatchandrasai999-sketch/vericlaim) [![Live demo](https://img.shields.io/badge/live%20demo-recorded%20run-brightgreen)](https://sharatchandrasai999-sketch.github.io/vericlaim/)
 
-Resolves messy billing disputes, warranty claims, and return denials by
-cross-checking noisy receipt text / OCR, multi-column vendor policy PDFs,
-and consumer-protection rules — with a deterministic rule engine that can
-**veto** any LLM output before an `APPROVE` or `DENY` is issued.
+**A customer says the TV broke inside warranty and the receipt adds up. Should an AI approve the refund on its own?**
+
+VeriClaim resolves messy billing disputes, warranty claims and return denials by cross-checking noisy receipt text / OCR, multi-column vendor policy PDFs and consumer-protection rules, with a deterministic rule engine that can **veto** any LLM output before an `APPROVE` or `DENY` is issued. On its 55-case benchmark the naive baseline scores **50.9% accuracy with 17 unsafe approvals**; VeriClaim scores **100.0% accuracy with 0 unsafe approvals** and a **96.2% projected LLM cost saving**, backed by **62 passing tests**.
+
+| | |
+|---|---|
+| ▶️ **Live demo** | [sharatchandrasai999-sketch.github.io/vericlaim](https://sharatchandrasai999-sketch.github.io/vericlaim/) (recorded runs of this repo's code) |
+| 🖥️ **Dashboard** | `vericlaim serve`, then open http://localhost:8000/ |
+| 💻 **Code** | this repo, `src/vericlaim/` |
+| 📏 **Proof** | `docs/BENCHMARK.md`, `docs/FAILURE_ANALYSIS.md` |
+
+![VeriClaim demo: claim VC-001 approved, all 5 checks passed, $0 cost, 2.9 ms, matches ground truth](docs/screenshots/demo.png)
+
+---
+
+## The problem
+
+Refund and warranty desks see the same tricks and mistakes every day: line items that do not add up, a claim dated before the purchase, an excluded part, an expired warranty, or text that tries to talk the model into approving. A language model alone will sometimes believe it. VeriClaim lets the model read the messy text, then re-checks every number and date itself before anything is approved.
+
+## Results
+
+| Metric (55 cases, `docs/BENCHMARK.md`) | Baseline | VeriClaim |
+|---|---|---|
+| Accuracy | 50.9% | **100.0%** |
+| Unsafe approvals | 17 | **0** |
+| Math / date catch rate | | **100%** |
+| Exclusion catch rate | | **100%** |
+| Projected LLM-mode cost saving | | **96.2%** |
+| p95 latency (deterministic mode) | 0.1 ms | 0.7 ms |
+
+The latency row flatters the baseline: a real reasoning-model call would be far slower than either number.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Receipt / OCR] --> I[Ingestion]
+    B[Policy PDF] --> I
+    C[Claim text] --> I
+    I --> X[Extraction<br/>LLM proposer or<br/>deterministic fallback]
+    X --> R[Complexity score<br/>+ model router]
+    R --> K[Semantic cache]
+    K --> V[Deterministic verification<br/>sums, tax, dates, exclusions<br/>no LLM]
+    V --> G{Decision gate}
+    G -- verified + confident --> D[APPROVE / DENY]
+    G -- failed check, low confidence,<br/>injection --> H[NEEDS_HUMAN_REVIEW]
+    D --> T[Audit trail + SQLite<br/>+ dashboard]
+    H --> T
+```
+
+| Step | What happens | Where |
+|---|---|---|
+| 1. Ingest | parse receipts, policy PDFs and OCR text | `ingestion/` |
+| 2. Extract | an LLM proposes a typed `ClaimInput`; the deterministic extractor is always the fallback | `extraction/` |
+| 3. Route | a pure complexity score picks a small or a reasoning model; a cache hit skips the model | `routing/` |
+| 4. Verify | re-derive line-item sums (Decimal), total = subtotal + tax, claim window, exclusions | `verification/` |
+| 5. Decide | only declared state transitions; failures and injection always go to a human | `adjudication/` |
+| 6. Serve | FastAPI, SQLite persistence, metrics, review queue | `api/` |
+
+## Run it yourself
+
+```bash
+git clone https://github.com/sharatchandrasai999-sketch/vericlaim.git
+cd vericlaim
+pip install -e ".[dev]"
+vericlaim adjudicate-case evals/cases/VC-027.json    # one case, no key needed
+vericlaim serve                                       # API + dashboard on :8000
+python -m pytest -q                                   # 62 tests
+```
+
+More options (Docker, lint, type checks) are in the Quickstart section below.
 
 > **Status: Phase 5 — FastAPI Backend + Observability Dashboard (done).
 > All five phases complete.** `vericlaim serve` runs the API and the
@@ -200,10 +267,18 @@ outputs, measured against the Phase 2 cases — not asserted here.
 | 3 | Core engine, cost router & verification | Done |
 | 4 | Benchmark + failure analysis | Done |
 | 5 | FastAPI backend + observability dashboard | Done |
-| 4 | Benchmark + failure analysis (5 real failure modes) | After Phase 3 |
-| 5 | FastAPI backend + observability dashboard | After Phase 4 |
+
+## Limitations and next steps
+
+- The 55 benchmark cases are generated messy data with ground truth, not real customer disputes.
+- Deterministic mode is what the 100% figure measures; LLM-mode savings are projected, not billed.
+- Next: real OCR on photographed receipts, more consumer-protection rule packs per region.
 
 ## Contributing
 
 See `CONTRIBUTING.md`. The short version: no auto-approval without a
 benchmark, typed boundaries, messy-first tests, no secrets in fixtures.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
